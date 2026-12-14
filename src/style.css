@@ -1,0 +1,115 @@
+/* Team Lunch Poll app shell. Tokens come from the issue #1 design spec. */
+:root {
+  --sky: #eaf2fb;
+  --ink: #1d2b4f;
+  --slate: #55627f;
+  --tray: #ffffff;
+  --tray-edge: #b9c7dc;
+  --mustard: #f4b63f;
+  --mustard-soft: #f6d58e;
+  --basil: #2e7d5b; /* Reserved for actions and the winner. */
+  --font-heading: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+.app h1,
+.app h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.app h1 {
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  letter-spacing: -0.01em;
+}
+
+.intro {
+  margin: 0.75rem 0 2rem;
+  max-width: 34ch;
+  color: var(--slate);
+  font-size: 1.1875rem;
+}
+
+/* The poll area is the mount point for later issues. */
+.poll-area {
+  background: var(--tray);
+  border: 2px dashed var(--tray-edge);
+  border-radius: 1.5rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+/* Decorative empty plate: nothing is served yet. */
+.plate {
+  width: 7rem;
+  aspect-ratio: 1;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  border: 0.6rem solid var(--mustard);
+  background: var(--tray);
+  display: grid;
+  place-items: center;
+}
+
+.plate::after {
+  content: "";
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--mustard-soft);
+}
+
+.poll-area h2 {
+  font-size: 1.5rem;
+}
+
+.poll-area p {
+  margin: 0.5rem auto 0;
+  max-width: 30ch;
+  color: var(--slate);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .app {
+    padding-top: 5rem;
+  }
+
+  .poll-area {
+    padding: 3rem 2rem;
+  }
+
+  .plate {
+    width: 9rem;
+  }
+}
